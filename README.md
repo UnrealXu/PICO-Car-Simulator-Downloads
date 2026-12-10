@@ -1,5 +1,9 @@
 # 汽车模拟驾驶
 
+## PICO Space Pro 实机演示
+
+[▶ PICO Space Pro实战! 卧室徒手拆车，开上雪山 | AI+UE5、眼动追踪](https://www.bilibili.com/video/BV1Z71CzUEeh/)
+
 ## 新特性
 
 **[眼动追踪] [手势追踪] [MR／VR 切换] [车辆拆解] [沉浸式试驾] [内置AI讲解]**
