@@ -2,6 +2,8 @@
 
 【PICO Space Program 参赛作品】
 
+**参赛赛道**　沉浸内容创作
+
 **技术栈**　Unreal Engine + PICO OpenXR + AI
 
 **MR徒手拆车，AI讲解，VR试驾开上雪山。用眼动和手势玩转 MR 拆车，再坐进 VR 主驾，切换13种实时天气，体验沉浸式实时驾驶。**
