@@ -14,11 +14,24 @@
 
 [▶ PICO Space Pro实战! 卧室徒手拆车，开上雪山 | AI+UE5、眼动追踪](https://www.bilibili.com/video/BV1Z71CzUEeh/)
 
-| 在虚拟展厅看车 | 在真实房间里拆车 |
-| :---: | :---: |
-| ![盐湖展厅中的奥迪 A5 与追踪到的手势](screenshots/showroom.jpg) | ![MR 透视下展开车门、座椅和车顶](screenshots/mr-disassembly.jpeg) |
-| **坐进奥迪 A5 主驾** | **雪天驶向山间隧道** |
-| ![主驾视角下的方向盘、仪表和车门内饰](screenshots/cockpit.jpg) | ![雪天试驾时的方向盘、导航屏和前方隧道](screenshots/snow-drive.png) |
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="screenshots/showroom.jpg" alt="盐湖展厅中的奥迪 A5 与追踪到的手势" width="100%"></td>
+    <td align="center" width="50%"><img src="screenshots/mr-disassembly.jpeg" alt="MR 透视下展开车门、座椅和车顶" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>在虚拟展厅看车</strong></td>
+    <td align="center"><strong>在真实房间里拆车</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="screenshots/cockpit.jpg" alt="主驾视角下的方向盘、仪表和车门内饰" width="100%"></td>
+    <td align="center" width="50%"><img src="screenshots/snow-drive.png" alt="雪天试驾时的方向盘、导航屏和前方隧道" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>坐进奥迪 A5 主驾</strong></td>
+    <td align="center"><strong>雪天驶向山间隧道</strong></td>
+  </tr>
+</table>
 
 ## 新特性
 
