@@ -66,6 +66,16 @@
   </tr>
 </table>
 
+### 沉浸式试驾 · 雷雨与暴雪
+
+![奥迪 A5 主驾视角，雨滴挂在前挡风玻璃上，闪电照亮山路弯道](screenshots/rain-lightning.jpg)
+
+<p align="center"><strong>雷雨中的山路</strong><br>雨滴挂满前挡玻璃。迎面一辆车驶来，闪电划过弯道上空。</p>
+
+![暴雪覆盖前挡风玻璃，雨刷扫开积雪，露出前方车道](screenshots/snow-wipers.jpg)
+
+<p align="center"><strong>雨刷扫开积雪的一瞬间</strong><br>雪花越积越密，雨刷划过，前方的车道线又露了出来。</p>
+
 ### 天气与车机
 
 <table>
@@ -74,7 +84,7 @@
     <td width="50%" align="center"><img src="screenshots/snow-drive.png" width="100%" alt="雪天驶向山间隧道"></td>
   </tr>
   <tr>
-    <td align="center"><strong>在座舱里换天气</strong><br>从天气面板选择预设，看挡风玻璃外的天空变化。</td>
+    <td align="center"><strong>在座舱里换天气</strong><br>看向天气面板，轻捏即可切换 13 种天气。</td>
     <td align="center"><strong>雪天驶向山间隧道</strong><br>握住方向盘，沿着车道驶向隧道入口。</td>
   </tr>
   <tr>
