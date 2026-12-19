@@ -1,7 +1,7 @@
 # 汽车模拟驾驶
 ![UE 5.7.4](https://img.shields.io/badge/Unreal_Engine-5.7.4-20252b) ![PICO OpenXR](https://img.shields.io/badge/PICO-OpenXR-006cb6) ![C++](https://img.shields.io/badge/C%2B%2B-Source-00599c) [![Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-237a47)](LICENSE)
 
-[下载 APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179) · [实机演示](https://www.bilibili.com/video/BV1Z71CzUEeh/) · [查看源码](Source/CarProject/Private/) · [开发指南](Docs/Development.md) · [开源](#开源与商业合作)
+[下载 APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179) · [实机演示](https://www.bilibili.com/video/BV1Z71CzUEeh/) · [查看源码](Source/CarProject/Private/) · [开发指南](Docs/Development.md) · [开源](#开源)
 
 【PICO Space Program 参赛作品】
 
@@ -207,7 +207,7 @@ P 为驻车，R 为倒车，N 为空挡，D 为前进。停车换挡时，等车
 
 本次公开了 C++ 源码、开发脚本、工程配置和部分轻量资源。**仓库不含完整车型、关卡、高清纹理和部分外部依赖。** 开发环境和资源依赖见[开发指南](Docs/Development.md)。体验完整作品请使用上方的 APK 下载入口。
 
-## 开源与商业合作
+## 开源
 
 本项目原创源代码采用 [Apache License 2.0](LICENSE) 开源协议，欢迎开发者学习、交流与二次开发。
 
