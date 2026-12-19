@@ -1,6 +1,6 @@
 # 汽车模拟驾驶开发指南
 
-本次发布以源码阅读和模块复用为主。可安装的版本见 [2.75-179](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179)，该 APK 早于本次源码发布。
+本次发布以源码阅读和模块复用为主。可安装的版本见 [2.75-179](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179)。
 
 ## 环境与工程
 
