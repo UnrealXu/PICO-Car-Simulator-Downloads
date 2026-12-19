@@ -215,6 +215,6 @@ P 为驻车，R 为倒车，N 为空挡，D 为前进。停车换挡时，等车
 
 **联系作者**　[UnrealXu](https://github.com/UnrealXu)
 
-上述代码许可不涵盖 `Content/` 资源、截图及已发布的 APK。Unreal Engine、PICO SDK 和其他第三方内容按各自许可使用。
+Unreal Engine、PICO SDK 和其他第三方内容按各自许可使用。
 
 Copyright © 2026 UnrealXu
