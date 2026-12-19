@@ -205,7 +205,7 @@ P 为驻车，R 为倒车，N 为空挡，D 为前进。停车换挡时，等车
 | AI 讲解 | [客户端](Source/CarProject/Private/CarGuide.cpp) · [本地网关](Scripts/CarGuideGateway.py) |
 | Android XR 扩展 | [CarProjectXR](Source/CarProjectXR/Private/CarProjectXR.cpp) |
 
-本次公开了 C++ 源码、开发脚本、工程配置和部分轻量资源。**仓库不含完整车型、关卡、高清纹理和部分外部依赖，单独克隆后无法直接打包出参赛 APK。** 开发环境和资源依赖见[开发指南](Docs/Development.md)。体验完整作品请使用上方的 APK 下载入口。
+本次公开了 C++ 源码、开发脚本、工程配置和部分轻量资源。**仓库不含完整车型、关卡、高清纹理和部分外部依赖。** 开发环境和资源依赖见[开发指南](Docs/Development.md)。体验完整作品请使用上方的 APK 下载入口。
 
 ## 开源与商业合作
 
