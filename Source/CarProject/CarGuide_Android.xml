@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidManifestUpdates>
+        <addPermission android:name="android.permission.RECORD_AUDIO"/>
+    </androidManifestUpdates>
+    <gameActivityImportAdditions><insert><![CDATA[
+import android.Manifest;
+import android.media.AudioFormat;
+import android.media.AudioRecord;
+import android.media.MediaRecorder;
+    ]]></insert></gameActivityImportAdditions>
+    <gameActivityClassAdditions><insert><![CDATA[
+    private static final int CAR_GUIDE_MIC_PERMISSION = 47152;
+    public String AndroidThunkJava_CarGuideKey() {
+        java.io.File key = new java.io.File(getFilesDir(), "guide.key");
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.FileReader(key))) {
+            String line = r.readLine();
+            return line == null ? "" : line.trim();
+        } catch (java.io.IOException e) { return ""; }
+    }
+    private volatile AudioRecord guideRecorder;
+    private int guideMicRequest;
+    private int guideRecordingId;
+
+    private native void nativeCarGuideSpeech(int id, int event);
+    private native void nativeCarGuideAudio(int id, byte[] pcm);
+
+    private static final class GuideVoiceActivity {
+        static final int RATE = 16000;
+        static final int FRAME_BYTES = RATE * 2 / 50;
+        static final int START_TIMEOUT = RATE * 2 * 5;
+        static final int MAX_SPEECH = RATE * 2 * 12;
+        private static final int REQUIRED_VOICE = FRAME_BYTES * 8;
+        private static final int END_SILENCE = FRAME_BYTES * 48;
+        private static final int PRE_ROLL = FRAME_BYTES * 12;
+        private static final int POST_ROLL = FRAME_BYTES * 14;
+        private double noisePower = 55 * 55;
+        private int consecutiveVoice;
+        private int speechStart = -1;
+        private int speechEnd;
+
+        boolean accept(byte[] pcm, int offset, int count) {
+            double total = 0;
+            for (int i = offset; i + 1 < offset + count; i += 2) {
+                int sample = (short) ((pcm[i] & 255) | (pcm[i + 1] << 8));
+                total += (double) sample * sample;
+            }
+            double power = total / Math.max(1, count / 2);
+            int end = offset + count;
+            boolean voiced = power >= Math.max(150 * 150, noisePower * 5);
+            if (speechStart < 0) {
+                if (voiced) {
+                    consecutiveVoice += count;
+                    if (consecutiveVoice >= REQUIRED_VOICE) {
+                        speechStart = end - consecutiveVoice;
+                        speechEnd = end;
+                    }
+                } else {
+                    consecutiveVoice = 0;
+                    noisePower += 0.07 * (power - noisePower);
+                }
+                return speechStart < 0 && end >= START_TIMEOUT;
+            }
+            if (voiced) speechEnd = end;
+            return end - speechEnd >= END_SILENCE || end - speechStart >= MAX_SPEECH;
+        }
+
+        byte[] utterance(byte[] pcm, int recorded) {
+            if (speechStart < 0) return new byte[0];
+            return java.util.Arrays.copyOfRange(pcm, Math.max(0, speechStart - PRE_ROLL),
+                Math.min(recorded, speechEnd + POST_ROLL));
+        }
+    }
+
+    public void AndroidThunkJava_CarGuideSpeech(final int operation, final int id) {
+        runOnUiThread(() -> {
+            if (operation == 0) {
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    startGuideRecording(id);
+                } else {
+                    guideMicRequest = id;
+                    requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, CAR_GUIDE_MIC_PERMISSION);
+                }
+            } else {
+                guideMicRequest = 0;
+                cancelGuideRecording();
+            }
+        });
+    }
+
+    private void cancelGuideRecording() {
+        AudioRecord active = guideRecorder;
+        if (active != null) {
+            guideRecorder = null;
+            try { active.stop(); } catch (IllegalStateException ignored) {}
+        }
+    }
+
+    private void startGuideRecording(final int id) {
+        cancelGuideRecording();
+        final int rate = GuideVoiceActivity.RATE;
+        final int channel = AudioFormat.CHANNEL_IN_MONO;
+        final int format = AudioFormat.ENCODING_PCM_16BIT;
+        int minimum = AudioRecord.getMinBufferSize(rate, channel, format);
+        if (minimum <= 0) {
+            nativeCarGuideSpeech(id, 3);
+            return;
+        }
+        AudioRecord created = null;
+        try {
+            created = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, channel, format, Math.max(minimum, 6400));
+            created.startRecording();
+            if (created.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
+                created.release();
+                nativeCarGuideSpeech(id, 3);
+                return;
+            }
+        } catch (RuntimeException error) {
+            if (created != null) created.release();
+            nativeCarGuideSpeech(id, 3);
+            return;
+        }
+        final AudioRecord session = created;
+        guideRecorder = session;
+        guideRecordingId = id;
+        nativeCarGuideSpeech(id, 1);
+        new Thread(() -> {
+            GuideVoiceActivity detector = new GuideVoiceActivity();
+            byte[] pcm = new byte[GuideVoiceActivity.START_TIMEOUT + GuideVoiceActivity.MAX_SPEECH];
+            int size = 0;
+            try {
+                while (guideRecorder == session && size < pcm.length) {
+                    int read = session.read(pcm, size, Math.min(GuideVoiceActivity.FRAME_BYTES, pcm.length - size));
+                    if (read <= 0) { size = 0; break; }
+                    boolean finished = detector.accept(pcm, size, read);
+                    size += read;
+                    if (finished) break;
+                }
+            } catch (RuntimeException ignored) {
+                size = 0;
+            } finally {
+                try { session.stop(); } catch (IllegalStateException ignored) {}
+                session.release();
+            }
+            final byte[] speech = size > 0 ? detector.utterance(pcm, size) : null;
+            runOnUiThread(() -> {
+                if (guideRecorder == session) {
+                    guideRecorder = null;
+                    if (speech == null) nativeCarGuideSpeech(id, 3);
+                    else if (speech.length == 0) nativeCarGuideSpeech(id, 6);
+                    else nativeCarGuideAudio(id, speech);
+                }
+            });
+        }, "CarGuideRec").start();
+    }
+    ]]></insert></gameActivityClassAdditions>
+    <gameActivityOnRequestPermissionsResultAdditions><insert><![CDATA[
+        if (requestCode == CAR_GUIDE_MIC_PERMISSION && guideMicRequest != 0) {
+            int id = guideMicRequest;
+            guideMicRequest = 0;
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) startGuideRecording(id);
+            else nativeCarGuideSpeech(id, 5);
+        }
+    ]]></insert></gameActivityOnRequestPermissionsResultAdditions>
+    <gameActivityOnPauseAdditions><insert><![CDATA[
+        if (guideRecorder != null) nativeCarGuideSpeech(guideRecordingId, 3);
+        cancelGuideRecording();
+    ]]></insert></gameActivityOnPauseAdditions>
+    <gameActivityOnDestroyAdditions><insert><![CDATA[
+        guideMicRequest = 0;
+        cancelGuideRecording();
+    ]]></insert></gameActivityOnDestroyAdditions>
+</root>

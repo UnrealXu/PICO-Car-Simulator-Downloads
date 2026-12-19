@@ -1,4 +1,7 @@
 # 汽车模拟驾驶
+![UE 5.7.4](https://img.shields.io/badge/Unreal_Engine-5.7.4-20252b) ![PICO OpenXR](https://img.shields.io/badge/PICO-OpenXR-006cb6) ![C++](https://img.shields.io/badge/C%2B%2B-Source-00599c) [![Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-237a47)](LICENSE)
+
+[下载 APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179) · [实机演示](https://www.bilibili.com/video/BV1Z71CzUEeh/) · [查看源码](Source/CarProject/Private/) · [开发指南](Docs/Development.md) · [开源与商业合作](#开源与商业合作)
 
 【PICO Space Program 参赛作品】
 
@@ -188,3 +191,30 @@ P 为驻车，R 为倒车，N 为空挡，D 为前进。停车换挡时，等车
 ## 安装包校验
 
 `SHA-256  2ba89143c981d144fc73f0c89ec94f622a470c2b4bc61630ee01a5b7ce16f83c`
+
+## 源码与二次开发
+
+想了解从 MR 展车到 VR 试驾的实现，可以从以下模块开始。
+
+| 功能 | 源码入口 |
+| --- | --- |
+| 展厅交互、眼动与手势 | [展厅](Source/CarProject/Private/CarShowroomVR.cpp) · [空间配置器](Source/CarProject/Private/CarSpatialConfigurator.cpp) |
+| MR 车辆展示与零部件拆解 | [MR 车辆](Source/CarProject/Private/CarMRVehicle.cpp) · [拆解逻辑](Source/CarProject/Private/CarExplodedView.cpp) |
+| 驾驶与座舱 | [驾驶控制](Source/CarProject/Private/CarVRDrive.cpp) · [驾驶舱](Source/CarProject/Private/CarVRCabin.cpp) · [车机](Source/CarProject/Private/CarInfotainment.cpp) |
+| 道路、导航与环境 | [地图](Source/CarProject/Private/CarDriveMap.cpp) · [天气](Source/CarProject/Private/CarPicoWeather.cpp) |
+| AI 讲解 | [客户端](Source/CarProject/Private/CarGuide.cpp) · [本地网关](Scripts/CarGuideGateway.py) |
+| Android XR 扩展 | [CarProjectXR](Source/CarProjectXR/Private/CarProjectXR.cpp) |
+
+本次公开了 C++ 源码、开发脚本、工程配置和部分轻量资源。**仓库不含完整车型、关卡、高清纹理和部分外部依赖，单独克隆后无法直接打包出参赛 APK。** 开发环境和资源依赖见[开发指南](Docs/Development.md)。体验完整作品请使用上方的 APK 下载入口。
+
+## 开源与商业合作
+
+本项目原创源代码采用 [Apache License 2.0](LICENSE) 开源协议，欢迎开发者学习、交流与二次开发。
+
+如您计划将本项目应用于汽车数字展厅、商业 VR 体验、汽车品牌展示、企业级 XR 应用或其他商业场景，欢迎提前联系作者，共同探讨技术合作、定制开发及技术支持。
+
+**联系作者**　[UnrealXu](https://github.com/UnrealXu)
+
+商业合作邀请不构成使用开源代码的附加条件。上述代码许可不涵盖 `Content/` 资源、截图及已发布的 APK。Unreal Engine、PICO SDK 和其他第三方内容按各自许可使用。
+
+Copyright © 2026 UnrealXu

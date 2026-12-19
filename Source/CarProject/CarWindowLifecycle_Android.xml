@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Use the engine's asynchronous Android window lifecycle so that a suspend
+         during OpenXR startup cannot hold the UI thread waiting for the game thread. -->
+    <gameActivityBeforeConfigRulesAppliedAdditions>
+        <insert>ConfigRulesVars.put("EnableNewBackgroundBehavior", "true");</insert>
+    </gameActivityBeforeConfigRulesAppliedAdditions>
+</root>

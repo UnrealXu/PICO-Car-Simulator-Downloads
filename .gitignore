@@ -1,0 +1,28 @@
+# Unreal Engine and IDE output
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Build/
+/.vs/
+/.idea/
+*.sln
+*.VC.db
+__pycache__/
+*.py[cod]
+
+# Local credentials and release artifacts
+.env
+.env.*
+*.key
+*.keystore
+*.jks
+*.pem
+*.p12
+GuideBailianKey.xml
+*.apk
+*.aab
+*.obb
+
+# Only explicitly selected assets belong in this source release.
+/Content/**
