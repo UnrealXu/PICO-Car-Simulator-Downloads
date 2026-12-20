@@ -1,6 +1,6 @@
 # 技术架构｜从手势到驾驶舱
 
-[评审证据](Evaluation.md) · [5 分钟体验](QuickExperience.md) · [开发指南](Development.md) · [返回首页](../README.md)
+[评审证据](Evaluation.md) · [操作教程](../README.md#操作教程) · [开发指南](Development.md) · [返回首页](../README.md)
 
 项目使用 Unreal Engine 5.7.4 与 PICO OpenXR。下面按功能协作关系组织源码，箭头表示主要数据或操作方向。多个功能由同一个 C++ 类在不同文件中实现，例如展车手势和空间配置都属于 `UCarSpatialConfigurator`。
 

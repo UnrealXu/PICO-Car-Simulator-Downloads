@@ -1,6 +1,6 @@
 # 汽车模拟驾驶｜100 分评审维度与证据索引
 
-**PICO Space Program 2026 · 沉浸内容创作**　[评委自助体验 5 分钟](QuickExperience.md#评委自助体验) · [现场路演 5 分钟](QuickExperience.md#现场路演) · [技术架构](TechnicalArchitecture.md) · [返回首页](../README.md)
+**PICO Space Program 2026 · 沉浸内容创作**　[六项评审](../README.md#六项评审维度与核心技术) · [操作教程](../README.md#操作教程) · [技术架构](TechnicalArchitecture.md) · [返回首页](../README.md)
 
 下表按[大赛评分标准](https://spaceprogram-cn.picoxr.com/#criteria)和[参赛规则第 5 页](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf#page=5)整理。分值为官方权重，未给作品自评分。点击画面查看示例，点击源码定位到对应实现。
 
@@ -11,7 +11,7 @@
 | [交互体验](#交互体验) · 15 分 | 怎样从注视选择过渡到双手操作？ | [双手缩放](../screenshots/mr-scale.jpg) · [眼动输入](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/blob/a9309f7020ef10459a889770f9c6db198348d5a9/Source/CarProject/Private/CarSpatialConfigurator.cpp#L6533-L6551) · [抓取](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/blob/a9309f7020ef10459a889770f9c6db198348d5a9/Source/CarProject/Private/CarMRVehicle.cpp#L176-L222) |
 | [功能设计](#功能设计) · 25 分 | 从选路到结束试驾，玩家能做哪些决定？ | [选路](../screenshots/route.jpg) · [导航](../screenshots/navigation.jpg) · [路线生成](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/blob/a9309f7020ef10459a889770f9c6db198348d5a9/Source/CarProject/Private/CarDriveMap.cpp#L489-L522) |
 | [完成度](#完成度) · 10 分 | 怎样恢复驾驶、重新体验和复用模块？ | [碰撞恢复](../screenshots/collision.jpg) · [终点统计](../screenshots/arrival.jpg) · [开发练习](Development.md#按任务查找源码) |
-| [路演表现](#路演表现) · 10 分 | 现场如何用一次连贯操作呈现核心体验？ | [路演脚本](QuickExperience.md#现场路演) · [实机视频](https://www.bilibili.com/video/BV1Z71CzUEeh/) |
+| [路演表现](#路演表现) · 10 分 | 现场如何用一次连贯操作呈现核心体验？ | [实机视频](https://www.bilibili.com/video/BV1Z71CzUEeh/) |
 
 ## 创新
 
@@ -49,4 +49,4 @@
 
 ## 路演表现
 
-[5 分钟现场路演](QuickExperience.md#现场路演)围绕一个车轮展开，从放置整车、拆解与讲解，走到驾驶、天气和开发复用。现场表现由评委评定。没有设备时可通过[功能图览](../README.md#功能图览)按环节查看。
+现场路演围绕一个车轮展开，从放置整车、拆解与讲解，走到驾驶、天气和开发复用。现场表现由评委评定。没有设备时可通过[功能图览](../README.md#功能图览)按环节查看。
