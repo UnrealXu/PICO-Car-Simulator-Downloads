@@ -1,7 +1,7 @@
 # 汽车模拟驾驶
 ![UE 5.7.4](https://img.shields.io/badge/Unreal_Engine-5.7.4-20252b) ![PICO OpenXR](https://img.shields.io/badge/PICO-OpenXR-006cb6) ![C++](https://img.shields.io/badge/C%2B%2B-Source-00599c) [![Apache 2.0](https://img.shields.io/badge/Code-Apache_2.0-237a47)](LICENSE)
 
-[下载 APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179) · [实机演示](https://www.bilibili.com/video/BV1Z71CzUEeh/) · [查看源码](Source/CarProject/Private/) · [二次开发](#二次开发与应用拓展) · [开发指南](Docs/Development.md) · [开源](#开源)
+[下载 APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179) · [实机演示](https://www.bilibili.com/video/BV1Z71CzUEeh/) · [5 分钟体验](Docs/QuickExperience.md#评委自助体验) · [评审证据](Docs/Evaluation.md) · [技术架构](Docs/TechnicalArchitecture.md) · [查看源码](Source/CarProject/Private/) · [二次开发](#二次开发与应用拓展) · [开发指南](Docs/Development.md) · [开源](#开源)
 
 【PICO Space Program 参赛作品】
 
@@ -14,6 +14,28 @@
 上一刻，你还在卧室里徒手拆车。下一刻，你已经坐进奥迪 A5，亲手点火开上雪山。用眼动和手势探索 MR 展车，听内置 AI 讲解，再切到 VR 主驾，体验 13 种可实时切换的天气和车机导航。
 
 [下载 PICO Space Pro APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179)
+
+## 评审快速索引
+
+[评委自助体验 · 5 分钟](Docs/QuickExperience.md#评委自助体验)　·　[现场路演 · 5 分钟](Docs/QuickExperience.md#现场路演)　·　[100 分评审维度与证据索引](Docs/Evaluation.md)
+
+**先拆一只车轮，再开上公路。** 在 MR 中把左前轮拉到眼前，听所选部件的讲解。还原车辆后进入奥迪 A5 主驾，在同一视角对比晴天、雷暴和暴雪。
+
+| 评审维度与官方权重 | 推荐观察点 | 直接查看 |
+| --- | --- | --- |
+| [创新 · 25 分](Docs/Evaluation.md#创新) | 从整车探索到零件讲解，再进入同款车试驾 | [拆解画面](screenshots/mr-disassembly.jpeg) |
+| [界面视觉 · 15 分](Docs/Evaluation.md#界面视觉) | 相同座舱视角下的雨雪与能见度变化 | [雨刷扫雪](screenshots/snow-wipers.jpg) |
+| [交互体验 · 15 分](Docs/Evaluation.md#交互体验) | 注视选择、捏合确认、双手调整展车 | [空间操作](screenshots/mr-scale.jpg) |
+| [功能设计 · 25 分](Docs/Evaluation.md#功能设计) | 选路、驾驶、导航、碰撞恢复与终点统计 | [驾驶流程](Docs/TechnicalArchitecture.md#驾驶流程) |
+| [完成度 · 10 分](Docs/Evaluation.md#完成度) | 从体验完整路线到复用一个模块 | [二次开发练习](Docs/Development.md#按任务查找源码) |
+| [路演表现 · 10 分](Docs/Evaluation.md#路演表现) | 从车轮到驾驶舱的现场演示 | [分段讲稿](Docs/QuickExperience.md#现场路演) |
+
+### 核心技术与内容规模
+
+| 展车与拆解 | 驾驶与环境 | 开发与复用 |
+| --- | --- | --- |
+| 2 款展示车型，8 个观察视角 | 3 条路线，13 种天气 | UE 5.7.4、C++、PICO OpenXR |
+| A5 可拆解 12 个总成，YU7 仅静态展示 | 4 个挡位，3 种驾驶模式，最高设定 110 km/h | [35 个源码目录文件](Source/) · [82 个轻量资源文件](Content/CarConfigurator/) |
 
 ## PICO Space Pro 实机演示
 
