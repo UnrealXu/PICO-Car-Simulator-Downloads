@@ -12,7 +12,7 @@ Unreal Engine 5.7.4 · PICO OpenXR · C++ · HLSL · AI
 
 无需手柄，通过眼动追踪与手势追踪，在真实空间中自由缩放、旋转、拆解汽车，聆听内置 AI 零件讲解。切换至 VR 驾驶舱，亲手点火、挂挡、转向，穿越晴空、雷暴与暴风雪，体验 13 种实时动态天气下的沉浸式驾驶。
 
-[下载 APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179) · [功能图览](#功能图览) · [六项评审](#六项评审维度与核心技术) · [评审证据](Docs/Evaluation.md) · [操作教程](#操作教程) · [技术架构](Docs/TechnicalArchitecture.md) · [二次开发](#二次开发与应用拓展) · [开源](#开源)
+[下载 APK](https://github.com/UnrealXu/PICO-Car-Simulator-Downloads/releases/tag/2.75-179) · [实机演示](#pico-space-pro-实机演示) · [新特性](#新特性) · [功能图览](#功能图览) · [六项评审](#六项评审维度与核心技术) · [操作教程](#操作教程) · [二次开发](#二次开发与应用拓展) · [开源](#开源)
 
 ## PICO Space Pro 实机演示
 
@@ -207,6 +207,8 @@ P 为驻车，R 为倒车，N 为空挡，D 为前进。停车换挡时，等车
 `SHA-256  2ba89143c981d144fc73f0c89ec94f622a470c2b4bc61630ee01a5b7ce16f83c`
 
 ## 源码与二次开发
+
+[技术架构](Docs/TechnicalArchitecture.md)
 
 想了解从 MR 展车到 VR 试驾的实现，可以从以下模块开始。
 
